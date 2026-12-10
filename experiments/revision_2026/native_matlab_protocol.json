@@ -1,0 +1,66 @@
+{
+  "_modification_history": [
+    {
+      "date": "2026-11-22",
+      "author": "Qingmeng Wen <wen1@cardiff.ac.uk>",
+      "change": "Declare original MATLAB versus native L1 same-input comparison before completing any native MATLAB contraction trial."
+    },
+    {
+      "date": "2026-11-22",
+      "author": "Qingmeng Wen <wen1@cardiff.ac.uk>",
+      "change": "Record completed native comparison and withdraw nearest-surface correspondence after the unchanged-kernel audit."
+    }
+  ],
+  "status": "completed_240_original_candidates_and_80_native_correspondence_audits",
+  "implementation": "Unmodified contraction_by_mesh_laplacian + rosa_lineextract + GS from demo/Laplacian_based Contraction/src in the supplied repository; no PC-Skeletor or substitute PCA.",
+  "matlab": "24.2.0.2923080 (R2024b) Update 6, author's working desktop session",
+  "inputs": "Exactly the stored data/navigation/<scene_seed>/original.ply supplied to L1, without independent normalization.",
+  "scenes": [
+    "straight",
+    "bend",
+    "fork",
+    "loop"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "original_contraction_options": "Repository GS defaults and USING_POINT_RING; no new numerical implementation.",
+  "matlab_curve_radius_factors_of_box_diagonal": [
+    0.01,
+    0.02,
+    0.04
+  ],
+  "matlab_default_radius_factor": 0.02,
+  "l1_initial_radii_normalized_units": [
+    0.05,
+    0.075,
+    0.1
+  ],
+  "l1_default_radius": 0.075,
+  "candidate_budget": "Three method-specific predeclared settings per environment, not equal optimised hyperparameters.",
+  "evaluation": "Same explicit graph-edge routes, discrete truth oracle, robot radius, query pairs, local diagnostic query counts, and selection rules as clean navigation; no graph connections inferred from truth.",
+  "persistence_comparison": "For method comparisons, resample both output graphs to the same declared arclength point count to expose rather than hide density confounding. Keep the native contracted point-set signature separate.",
+  "preflight_result": "MathWorks Statistics toolbox installed by author; original smoke succeeds for all three factors. Independent worker gives identical edges and maximum coordinate difference 3.401e-10 in this tested case, not bitwise identity.",
+  "extraction_budget_seconds": 120,
+  "budget_convention": "Count a completed MATLAB candidate exceeding contraction plus curve extraction time 120 s as over-budget; retain its output record. L1 native timeout is 120 s.",
+  "correspondence_policy": "Point-neighbourhood balance requires recorded one-to-one provenance; no nearest-surface fallback. Curve cross-sections have separate validity conditions."
+}

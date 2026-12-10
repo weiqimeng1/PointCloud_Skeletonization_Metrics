@@ -1,0 +1,19 @@
+{
+  "_modification_history": [
+    {"date":"2026-11-22","author":"Qingmeng Wen <wen1@cardiff.ac.uk>","change":"Specify public reference-skeleton baseline files and sampling settings before scoring them."}
+  ],
+  "dataset":"harrydobbs/synthetic-trees-ii",
+  "source":"https://github.com/uc-vision/synthetic-trees-II",
+  "files":["apple_1.npz","apple_10.npz","apple_11.npz","apple_12.npz","apple_13.npz"],
+  "selection":"First five lexicographically listed apple files in the public API, chosen before diagnostic outcomes.",
+  "seeds":20,
+  "surface_sample_counts":[4096,16384],
+  "queries":64,
+  "h0_reference_sample_count":512,
+  "h0_surface_limit":4096,
+  "primary_slab_diagonal_fraction":0.02,
+  "sensitivity_slab_diagonal_fraction":0.005,
+  "regularity_step_diagonal_fraction":0.01,
+  "graph_convention":"Consecutive points within supplied reference branches; no inferred parent connectors. The authors' tree utility states these branches are not connected by default.",
+  "scope":"Reference-branch diagnostic baseline on five public apple trees, not a matched reproduction of the paper's unidentified legacy tree or a six-species benchmark. H0 is reported only for the 4096-point observation; no dense H0 proxy is silently substituted."
+}

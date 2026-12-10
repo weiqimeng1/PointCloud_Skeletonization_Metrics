@@ -1,0 +1,51 @@
+{
+  "_modification_history": [
+    {
+      "date": "2026-11-21",
+      "author": "Qingmeng Wen <wen1@cardiff.ac.uk>",
+      "change": "Register observation-stress extension before evaluating aggregate clean-navigation results."
+    },
+    {
+      "date": "2026-11-22",
+      "author": "Qingmeng Wen <wen1@cardiff.ac.uk>",
+      "change": "Specify observation proxies before execution and complete 216 native stress runs; retain the paired clean subset."
+    }
+  ],
+  "purpose": "Avoid relying only on easy closed clean tubes; keep the clean experiment separate and report all outcomes.",
+  "conditions": [
+    "clean",
+    "gaussian_noise_0.05R",
+    "sparse_500",
+    "partial_view_angular_sector"
+  ],
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "scenes": [
+    "straight",
+    "bend",
+    "fork",
+    "loop"
+  ],
+  "candidate_radii": [
+    0.05,
+    0.075,
+    0.1
+  ],
+  "selection_rule": "Unchanged from clean-navigation protocol; do not tune to collision outcomes.",
+  "status": "registered_extension; distinct navigation_stress identifier retains clean results",
+  "execution_details_2026_11_22": {
+    "author": "Qingmeng Wen <wen1@cardiff.ac.uk>",
+    "noise": "Additive independent coordinate Gaussian SD 0.05R; original sampled normals retained as an explicit oracle-assisted simplification.",
+    "sparse": "500 points sampled without replacement from the same clean cloud.",
+    "partial_view": "Retain normals with z component <=0 (one hemisphere, all true centrelines are planar z=0). This is a missing half-cross-section proxy, not ray-cast sensor occlusion.",
+    "normalization": "Reuse each environment's clean-cloud centre and longest-side scale in all stress conditions.",
+    "comparison": "Same seeds 0..5, all four families and three candidate radii; clean rows reused from the full clean run. No selection-rule tuning.",
+    "statistics": "Report six shared-seed blocks; exploratory extension, no redefinition of the original held-out claim."
+  }
+}

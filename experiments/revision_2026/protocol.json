@@ -1,0 +1,136 @@
+{
+  "status": "registered_before_controlled_runs",
+  "date": "2026-11-21",
+  "seeds": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "cpu_workers": 4,
+  "surface_points": 1024,
+  "graph_vertices": 41,
+  "evaluation_samples": 32,
+  "radius": 1.0,
+  "half_length": 3.0,
+  "normalization": "one transform from clean reference surface; longest bounding-box side=1.6; reused for every perturbation in that seed",
+  "slab_width": "0.02 times clean bounding-box diagonal",
+  "smoothness_resampling_step": "0.15 times reference radius",
+  "centredness_min_samples": 8,
+  "centredness_max_angular_gap_degrees": 150,
+  "thresholds": [
+    0.5,
+    0.6,
+    0.7,
+    0.75,
+    0.8,
+    0.9
+  ],
+  "primary_threshold": 0.75,
+  "h0_filter": "original surface nearest-neighbour distance 99th percentile; same threshold independently applied to each finite diagram; no forced 5% fallback",
+  "h0_distance": "L_infinity bottleneck and order-1 Wasserstein divided by max finite-bar cardinality; raw distances to reference skeleton additionally retained",
+  "defects": {
+    "offset": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.25
+    ],
+    "excursion": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1.0,
+      1.5,
+      2.0
+    ],
+    "kink": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      1.0,
+      1.5
+    ],
+    "jitter": [
+      0,
+      0.01,
+      0.025,
+      0.05,
+      0.1,
+      0.2
+    ],
+    "gap": [
+      0,
+      0.12,
+      0.24,
+      0.48,
+      0.96,
+      1.44
+    ],
+    "edge_cut": [
+      0,
+      1,
+      2,
+      4,
+      8
+    ]
+  },
+  "observations": {
+    "density": [
+      256,
+      512,
+      768,
+      1024
+    ],
+    "noise": [
+      0,
+      0.01,
+      0.025,
+      0.05,
+      0.1
+    ],
+    "missing_sector": [
+      0,
+      0.1,
+      0.25,
+      0.4,
+      0.5
+    ]
+  },
+  "expected_responses": {
+    "offset": "centredness decreases; enclosure should decline outside; shape-preserving translation leaves skeleton-to-baseline H0 unchanged",
+    "excursion": "local enclosure and centredness deteriorate; smoothness can also change",
+    "kink": "revised directional regularity decreases; geometric metrics may also respond",
+    "jitter": "revised directional regularity decreases on average; repeat variability reported",
+    "gap": "geometric gap may change point-set H0 and graph reachability",
+    "edge_cut": "point-set H0 invariant by construction; explicit graph components increase",
+    "observations": "changes quantify observation sensitivity only; they are not evidence that skeleton quality changed"
+  },
+  "statistics": "paired changes within seed; mean and sample standard deviation across 20 point-sampling seeds; no pointwise independence assumption",
+  "tooling": "exact MST H0 with cross-checks; Ripser evaluated for H1; CPU/GPU selected only after timing and numerical checks",
+  "native_matlab": "startup failed twice before experiment runs; Python ports explicitly labelled and not claimed numerically identical to MATLAB",
+  "_modification_history": [
+    "2026-11-21 Qingmeng Wen <wen1@cardiff.ac.uk>: Register paired controlled experiments before execution."
+  ]
+}
