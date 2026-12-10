@@ -1,4 +1,5 @@
 # Modification history:
+# 2026-12-11 Qingmeng Wen <wen1@cardiff.ac.uk>: Plot the horse's paired local scores and mark undefined centredness samples.
 # 2026-12-10 Qingmeng Wen <wen1@cardiff.ac.uk>: Re-extract checked repository point clouds and score their new skeletons with the revised diagnostics.
 """Prepare fixed observations and evaluate fresh exports from the native MATLAB extractor."""
 import argparse
@@ -105,7 +106,51 @@ def plot_cases(cases, output):
     plt.close(fig)
 
 
-def evaluate(run, output, figure):
+def plot_horse_diagnostics(surface, vertices, edges, queries, boundedness, centredness, output):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    from matplotlib.collections import LineCollection
+    from matplotlib.lines import Line2D
+    from matplotlib.colors import Normalize
+
+    fig, axes = plt.subplots(1, 2, figsize=(7.2, 3.0), layout='constrained')
+    projection = [1, 2]
+    sample_coords = queries[:, projection]
+    common_scale = Normalize(0, 1)
+    titles = ('(a) Boundedness', '(b) Curve centredness')
+    for ax, values, title in zip(axes, (boundedness, centredness), titles):
+        ax.scatter(*surface[:, projection].T, color='#9aa2ad', alpha=.31, s=4, linewidths=0)
+        ax.add_collection(LineCollection(vertices[edges][:, :, projection], color='#374657', linewidth=.85))
+        valid = np.isfinite(values)
+        ax.scatter(*sample_coords[valid].T, c=values[valid], s=19, cmap='viridis',
+                   norm=common_scale, edgecolors='#3d4550', linewidths=.35, zorder=3)
+        ax.scatter(*sample_coords[~valid].T, color='#ffffff', marker='x', s=32, linewidths=2.25, zorder=4)
+        ax.scatter(*sample_coords[~valid].T, color='#171d29', marker='x', s=32, linewidths=1.10, zorder=5)
+        ax.set(xlim=(-.87, .87), ylim=(-.74, .74), xlabel='y', ylabel='z', title=title)
+        ax.set_aspect('equal')
+        ax.tick_params(labelsize=8)
+
+    below_cutoff = np.isfinite(boundedness) & (boundedness < .75)
+    axes[0].scatter(*sample_coords[below_cutoff].T, facecolors='none', edgecolors='#b43b21',
+                    s=55, linewidths=1.15, zorder=6)
+    handles = [
+        Line2D([], [], color='#b43b21', marker='o', markerfacecolor='none', linestyle='none',
+               label=f'{below_cutoff.sum()} of {len(queries)} below 0.75'),
+        Line2D([], [], color='#171d29', marker='x', linestyle='none',
+               label=f'{np.sum(~np.isfinite(centredness))} of {len(queries)} undefined'),
+    ]
+    for ax, handle in zip(axes, handles):
+        ax.legend(handles=[handle], loc='upper right', fontsize=8, framealpha=.91)
+    scale = plt.cm.ScalarMappable(norm=common_scale, cmap='viridis')
+    bar = fig.colorbar(scale, ax=axes, shrink=.78, pad=.025, ticks=[0, .25, .5, .75, 1])
+    bar.set_label('Local score', fontsize=9)
+    bar.ax.tick_params(labelsize=8)
+    fig.savefig(output, bbox_inches='tight', pad_inches=.05)
+    plt.close(fig)
+
+
+def evaluate(run, output, figure, horse_figure=None):
     manifest = json.loads((run/'inputs.json').read_text(encoding='utf8'))
     rows = []
     cases = []
@@ -122,12 +167,16 @@ def evaluate(run, output, figure):
         assert len(edges) and edges.min() >= 0 and edges.max() < len(vertices)
         diagonal = np.linalg.norm(np.ptp(original, axis=0))
         q, t = sample_graph(vertices, edges, 200)
-        enclosure = summarize_local(legacy_enclosure(original, q))
-        centre = summarize_local(cross_section_centeredness(original,q,t,.02*diagonal)[0])
+        boundedness = legacy_enclosure(original, q)
+        centredness, _ = cross_section_centeredness(original, q, t, .02*diagonal)
+        enclosure = summarize_local(boundedness)
+        centre = summarize_local(centredness)
         _, regularity = smoothness(vertices,edges,.02*diagonal)
         db, w1 = diagram_distances(h0_diagram(original),h0_diagram(contracted),original_filter_threshold(original))
         if name in LABELS:
             cases.append((name, original, vertices, edges))
+        if name == 'horse' and horse_figure is not None:
+            plot_horse_diagnostics(original, vertices, edges, q, boundedness, centredness, horse_figure)
         rows.append(dict(name=name, **info, vertices=len(vertices), edges=len(edges),
                          components=components(vertices, edges), db=db, w1=w1,
                          boundedness=enclosure['fraction'], centredness=centre['mean'],
@@ -144,11 +193,12 @@ def main():
     parser.add_argument('--run',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=ROOT/'data/representative_objects.json')
     parser.add_argument('--figure',type=Path,default=ROOT/'figures/fig21_representative_objects.pdf')
+    parser.add_argument('--horse-figure',type=Path,help='Optional separate PDF of the local horse diagnostics.')
     args = parser.parse_args()
     if args.action == 'prepare':
         prepare(args.repo,args.run)
     else:
-        evaluate(args.run,args.output,args.figure)
+        evaluate(args.run,args.output,args.figure,args.horse_figure)
 
 
 if __name__ == '__main__':
